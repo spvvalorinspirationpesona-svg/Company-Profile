@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT. VALOR INSPIRATION PESONA — Company Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#ebaa31',
+              hover: '#d89820',
+              soft: '#fef7e6',
+              border: '#f6dc9c',
+              dark: '#926108'
+            },
+            slateink: '#0f172a'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+    .skeleton {
+      animation: pulseSoft 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      background-color: #e2e8f0;
+      border-radius: 0.5rem;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand/25 selection:text-slateink">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="w-10 h-10 rounded-xl bg-brand text-slateink font-extrabold text-sm flex items-center justify-center shadow-sm group-hover:bg-brand-hover transition">
+          VIP
+        </span>
+        <div>
+          <div id="nav-short-name" class="font-bold text-slateink text-sm sm:text-base leading-tight">PT. VIP</div>
+          <div id="nav-company-sub" class="text-[11px] text-slate-500 hidden sm:block">PT. VALOR INSPIRATION PESONA</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#tentang" class="hover:text-brand-dark transition">Tentang</a>
+        <a href="#jaringan" class="hover:text-brand-dark transition">Jaringan</a>
+        <a href="#brand" class="hover:text-brand-dark transition">Brand</a>
+        <a href="#tim" class="hover:text-brand-dark transition">Tim</a>
+        <a href="#kontak" class="px-4 py-2 rounded-lg bg-brand text-slateink font-semibold hover:bg-brand-hover transition shadow-sm">
+          Hubungi Kami
+        </a>
+      </nav>
+
+      <button id="menu-btn" type="button" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#tentang" class="block py-2 text-slate-700 hover:text-brand-dark">Tentang Kami</a>
+      <a href="#jaringan" class="block py-2 text-slate-700 hover:text-brand-dark">Jaringan Distribusi</a>
+      <a href="#brand" class="block py-2 text-slate-700 hover:text-brand-dark">Portofolio Brand</a>
+      <a href="#tim" class="block py-2 text-slate-700 hover:text-brand-dark">Struktur Tim</a>
+      <a href="#kontak" class="block py-2 px-3 rounded-lg bg-brand text-slateink font-semibold text-center">Hubungi Kami</a>
+    </div>
+  </header>
+
+  <!-- Status Bar Sinkronisasi -->
+  <div class="bg-brand-soft border-b border-brand-border/70 text-xs text-slate-700">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between gap-2">
+      <span id="sync-status" class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-brand inline-block"></span>
+        Menyinkronkan data dari Google Sheets...
+      </span>
+      <button id="refresh-btn" type="button" class="font-semibold text-brand-dark hover:underline shrink-0">
+        Refresh Data
+      </button>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-slateink text-white">
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-brand/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28 relative z-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand/15 border border-brand/40 text-brand text-xs font-semibold mb-6">
+        <span>Makassar • Seluruh Sulawesi</span>
+      </div>
+      <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl leading-tight">
+        PT. VALOR INSPIRATION PESONA
+      </h1>
+      <p id="hero-tagline" class="mt-5 text-base sm:text-xl text-slate-300 max-w-2xl leading-relaxed">
+        Distributor Terpercaya untuk Produk Lokal &amp; Impor. Menjangkau seluruh Sulawesi dan berupaya menjadi yang terbaik di Indonesia.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="#tentang" class="px-6 py-3 rounded-xl bg-brand text-slateink font-bold text-sm hover:bg-brand-hover transition shadow-lg shadow-brand/20">
+          Jelajahi Profil Kami
+        </a>
+        <a href="#brand" class="px-6 py-3 rounded-xl border border-slate-700 text-white font-semibold text-sm hover:border-brand hover:text-brand transition">
+          Lihat Portofolio Brand
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. Tentang Kami -->
+  <section id="tentang" class="py-20 bg-white border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-brand-dark bg-brand-soft px-3 py-1 rounded-full border border-brand-border">
+          01. Tentang Kami
+        </span>
+        <h2 class="mt-4 text-2xl sm:text-4xl font-bold text-slateink">
+          Transformasi dan Komitmen PT. VIP
+        </h2>
+        <p id="sejarah-text" class="mt-4 text-slate-600 leading-relaxed text-base">
+          Memuat sejarah perusahaan...
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Visi -->
+        <div class="lg:col-span-5 rounded-2xl border border-brand-border bg-brand-soft/60 p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-brand text-slateink font-extrabold flex items-center justify-center mb-5">
+              V
+            </div>
+            <h3 class="text-lg font-bold text-slateink">Visi Perusahaan</h3>
+            <p id="visi-text" class="mt-3 text-xl font-semibold text-slateink leading-snug">
+              Memuat visi...
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-brand-border/80 text-xs text-brand-dark font-medium">
+            Komitmen jangka panjang distribusi terintegrasi
+          </div>
+        </div>
+
+        <!-- Misi -->
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 bg-slate-50/70 p-7">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-11 h-11 rounded-xl bg-slateink text-brand font-extrabold flex items-center justify-center">
+              M
+            </div>
+            <h3 class="text-lg font-bold text-slateink">Misi Utama</h3>
+          </div>
+          <ul id="misi-list" class="space-y-4">
+            <li class="h-12 skeleton"></li>
+            <li class="h-12 skeleton"></li>
+            <li class="h-12 skeleton"></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Jaringan Distribusi -->
+  <section id="jaringan" class="py-20 bg-slate-50 border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-brand-dark bg-brand-soft px-3 py-1 rounded-full border border-brand-border">
+        02. Jaringan Kami
+      </span>
+      <h2 class="mt-4 text-2xl sm:text-4xl font-bold text-slateink">
+        Saluran dan Area Jangkauan Utama
+      </h2>
+
+      <!-- Saluran -->
+      <div class="mt-10">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Saluran Distribusi</h3>
+        <div id="saluran-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="h-32 skeleton"></div>
+          <div class="h-32 skeleton"></div>
+          <div class="h-32 skeleton"></div>
+        </div>
+      </div>
+
+      <!-- Area -->
+      <div class="mt-12">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Area Cakupan Wilayah</h3>
+        <div id="area-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="h-36 skeleton"></div>
+          <div class="h-36 skeleton"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Portofolio Brand -->
+  <section id="brand" class="py-20 bg-white border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-dark bg-brand-soft px-3 py-1 rounded-full border border-brand-border">
+            03. Portofolio Brand
+          </span>
+          <h2 class="mt-4 text-2xl sm:text-4xl font-bold text-slateink">
+            Mitra Utama &amp; Sub Distribusi
+          </h2>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start">
+          <button data-filter="ALL" class="brand-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand text-slateink shadow-sm">
+            Semua
+          </button>
+          <button data-filter="Utama" class="brand-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slateink">
+            Distribusi Utama
+          </button>
+          <button data-filter="Sub" class="brand-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slateink">
+            Sub Distribusi
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-10 space-y-10">
+        <div id="brand-utama-section">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Brand Distribusi Utama</h3>
+          <div id="brand-utama-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            <div class="h-20 skeleton"></div>
+            <div class="h-20 skeleton"></div>
+            <div class="h-20 skeleton"></div>
+            <div class="h-20 skeleton"></div>
+            <div class="h-20 skeleton"></div>
+          </div>
+        </div>
+
+        <div id="brand-sub-section">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">Brand Sub Distribusi</h3>
+          <div id="brand-sub-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            <div class="h-20 skeleton"></div>
+            <div class="h-20 skeleton"></div>
+            <div class="h-20 skeleton"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Struktur Tim -->
+  <section id="tim" class="py-20 bg-slate-50 border-b border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-brand-dark bg-brand-soft px-3 py-1 rounded-full border border-brand-border">
+            04. Struktur Tim
+          </span>
+          <h2 class="mt-4 text-2xl sm:text-4xl font-bold text-slateink">
+            Kekuatan Utama di Balik Distribusi
+          </h2>
+        </div>
+        <div class="rounded-2xl bg-white border border-brand-border px-5 py-3.5 shadow-sm self-start">
+          <div class="text-xs font-semibold text-slate-500">Total Personel Aktif</div>
+          <div id="total-tim-badge" class="text-2xl font-extrabold text-brand-dark mt-0.5">-</div>
+        </div>
+      </div>
+
+      <div class="mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slateink text-white text-xs uppercase tracking-wider">
+              <th class="py-3.5 px-5 font-semibold">Divisi</th>
+              <th class="py-3.5 px-5 font-semibold">Jabatan</th>
+              <th class="py-3.5 px-5 font-semibold text-right">Jumlah</th>
+            </tr>
+          </thead>
+          <tbody id="tim-tbody" class="divide-y divide-slate-200 text-sm">
+            <tr><td colspan="3" class="p-6"><div class="h-8 skeleton"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Kontak -->
+  <section id="kontak" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-brand-dark bg-brand-soft px-3 py-1 rounded-full border border-brand-border">
+        05. Kontak
+      </span>
+      <h2 class="mt-4 text-2xl sm:text-4xl font-bold text-slateink">
+        Mari Berkolaborasi
+      </h2>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-slate-200 p-6 bg-slate-50/60">
+          <div class="text-xs font-bold uppercase tracking-wider text-brand-dark">Alamat Kantor</div>
+          <p id="kontak-alamat" class="mt-3 text-slateink font-medium leading-relaxed">
+            Veteran Selatan no 50, Makassar, Sulsel
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 p-6 bg-slate-50/60">
+          <div class="text-xs font-bold uppercase tracking-wider text-brand-dark">Telepon / WhatsApp</div>
+          <p id="kontak-telepon" class="mt-3 text-slateink font-semibold text-lg">
+            +628124232488
+          </p>
+          <a id="wa-link" href="https://wa.me/628124232488" target="_blank" rel="noopener noreferrer"
+             class="inline-block mt-4 px-4 py-2 rounded-lg bg-brand text-slateink text-xs font-bold hover:bg-brand-hover transition">
+            Chat via WhatsApp
+          </a>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 p-6 bg-slate-50/60">
+          <div class="text-xs font-bold uppercase tracking-wider text-brand-dark">Email &amp; Sosial Media</div>
+          <div id="kontak-links" class="mt-3 flex flex-wrap gap-2.5">
+            <span class="text-sm text-slate-500">Memuat tautan...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slateink text-slate-400 py-8 border-t border-slate-800 text-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-semibold text-white">
+        <span id="footer-company">PT. VALOR INSPIRATION PESONA</span>
+        <span class="text-brand ml-1">• #ebaa31</span>
+      </div>
+      <div id="footer-copy">
+        &copy; <span id="copyright-year">2026</span> All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbx-DpA68yCfH3SufIlZXpl-3g4PfRAfE39gS9D4U4OdjebEWywhQsy2yLWtpx-djdlE/exec";
+    const CACHE_KEY = "vip_company_profile_cache_v1";
+
+    let state = {
+      brands: [],
+      filter: "ALL"
+    };
+
+    // Toggle menu mobile
+    document.getElementById("menu-btn").addEventListener("click", () => {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    });
+
+    // Filter portofolio brand
+    document.querySelectorAll(".brand-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        document.querySelectorAll(".brand-filter-btn").forEach((b) => {
+          const active = b.dataset.filter === state.filter;
+          b.className = active
+            ? "brand-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-brand text-slateink shadow-sm"
+            : "brand-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slateink";
+        });
+        renderBrands(state.brands);
+      });
+    });
+
+    // Tombol refresh manual
+    document.getElementById("refresh-btn").addEventListener("click", () => {
+      loadData(true);
+    });
+
+    function renderAll(data) {
+      const info = data.general_info || {};
+
+      // General info
+      if (info.company_name) {
+        document.title = `${info.company_name} — Company Profile`;
+        document.getElementById("hero-title").textContent = info.company_name;
+        document.getElementById("nav-company-sub").textContent = info.company_name;
+        document.getElementById("footer-company").textContent = info.company_name;
+      }
+      if (info.short_name) {
+        document.getElementById("nav-short-name").textContent = info.short_name;
+      }
+      if (info.hero_tagline) {
+        document.getElementById("hero-tagline").textContent = info.hero_tagline;
+      }
+      if (info.sejarah_singkat) {
+        document.getElementById("sejarah-text").textContent = info.sejarah_singkat;
+      }
+      if (info.visi) {
+        document.getElementById("visi-text").textContent = info.visi;
+      }
+      if (info.alamat) {
+        document.getElementById("kontak-alamat").textContent = info.alamat;
+      }
+      if (info.telepon) {
+        document.getElementById("kontak-telepon").textContent = info.telepon;
+        const cleanWa = String(info.telepon).replace(/[^0-9]/g, "");
+        if (cleanWa) {
+          document.getElementById("wa-link").href = `https://wa.me/${cleanWa}`;
+        }
+      }
+      if (info.tahun_copyright) {
+        document.getElementById("copyright-year").textContent = info.tahun_copyright;
+      }
+
+      // Kontak tambahan (Email, Instagram, LinkedIn)
+      const linksEl = document.getElementById("kontak-links");
+      const linkButtons = [];
+      if (info.email) {
+        linkButtons.push(`<a href="mailto:${info.email}" class="px-3.5 py-2 rounded-lg bg-slateink text-white text-xs font-semibold hover:bg-slate-800 transition">Email</a>`);
+      }
+      if (info.instagram_url) {
+        linkButtons.push(`<a href="${info.instagram_url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg border border-slate-300 text-slateink text-xs font-semibold hover:border-brand transition">Instagram</a>`);
+      }
+      if (info.linkedin_url) {
+        linkButtons.push(`<a href="${info.linkedin_url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg border border-slate-300 text-slateink text-xs font-semibold hover:border-brand transition">LinkedIn</a>`);
+      }
+      linksEl.innerHTML = linkButtons.length
+        ? linkButtons.join("")
+        : `<span class="text-xs text-slate-500">Atur email/sosmed di tab general_info</span>`;
+
+      // Misi
+      const misiList = (data.misi || []).sort((a, b) => Number(a.urutan || 0) - Number(b.urutan || 0));
+      document.getElementById("misi-list").innerHTML = misiList.map((m, idx) => `
+        <li class="flex items-start gap-3.5 bg-white p-4 rounded-xl border border-slate-200/80">
+          <span class="w-7 h-7 rounded-lg bg-brand text-slateink font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            ${m.urutan || idx + 1}
+          </span>
+          <span class="text-slate-700 text-sm sm:text-base leading-relaxed">${m.deskripsi || ""}</span>
+        </li>
+      `).join("");
+
+      // Jaringan Distribusi
+      const jaringan = (data.jaringan_distribusi || []).sort((a, b) => Number(a.urutan || 0) - Number(b.urutan || 0));
+      const saluran = jaringan.filter((j) => String(j.tipe).toLowerCase() === "saluran");
+      const area = jaringan.filter((j) => String(j.tipe).toLowerCase() === "area");
+
+      document.getElementById("saluran-grid").innerHTML = saluran.map((s) => `
+        <div class="rounded-2xl bg-white border border-slate-200 p-6 hover:border-brand transition shadow-sm">
+          <div class="w-2.5 h-2.5 rounded-full bg-brand mb-3"></div>
+          <h4 class="font-bold text-slateink text-base">${s.kategori || ""}</h4>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">${s.detail_cakupan || ""}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("area-grid").innerHTML = area.map((a) => `
+        <div class="rounded-2xl bg-white border border-slate-200 p-6 hover:border-brand transition shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-bold text-slateink text-base">${a.kategori || ""}</h4>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-soft text-brand-dark border border-brand-border">
+              Wilayah
+            </span>
+          </div>
+          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">${a.detail_cakupan || ""}</p>
+        </div>
+      `).join("");
+
+      // Brand Portfolio
+      state.brands = (data.brand_portfolio || []).sort((a, b) => Number(a.urutan || 0) - Number(b.urutan || 0));
+      renderBrands(state.brands);
+
+      // Struktur Tim
+      const tim = (data.struktur_tim || []).sort((a, b) => Number(a.urutan || 0) - Number(b.urutan || 0));
+      const totalOrang = tim.reduce((acc, row) => acc + (Number(row.jumlah) || 0), 0);
+      document.getElementById("total-tim-badge").textContent = `${totalOrang} Orang`;
+
+      document.getElementById("tim-tbody").innerHTML = tim.map((row) => `
+        <tr class="hover:bg-brand-soft/40 transition">
+          <td class="py-3.5 px-5 font-semibold text-slateink">${row.divisi || ""}</td>
+          <td class="py-3.5 px-5 text-slate-600">${row.jabatan || ""}</td>
+          <td class="py-3.5 px-5 text-right font-bold text-slateink">${Number(row.jumlah) || 0}</td>
+        </tr>
+      `).join("") + `
+        <tr class="bg-brand-soft/80 font-extrabold text-slateink">
+          <td colspan="2" class="py-3.5 px-5">TOTAL KARYAWAN</td>
+          <td class="py-3.5 px-5 text-right text-brand-dark">${totalOrang}</td>
+        </tr>
+      `;
+    }
+
+    function renderBrands(brands) {
+      const showUtama = state.filter === "ALL" || state.filter === "Utama";
+      const showSub = state.filter === "ALL" || state.filter === "Sub";
+
+      document.getElementById("brand-utama-section").classList.toggle("hidden", !showUtama);
+      document.getElementById("brand-sub-section").classList.toggle("hidden", !showSub);
+
+      const utama = brands.filter((b) => String(b.kategori).toLowerCase() === "utama");
+      const sub = brands.filter((b) => String(b.kategori).toLowerCase() === "sub");
+
+      const cardHtml = (b) => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-brand-soft/50 hover:border-brand p-4 flex flex-col items-center justify-center text-center min-h-[84px] transition">
+          ${b.logo_url
+            ? `<img src="${b.logo_url}" alt="${b.nama_brand}" class="max-h-10 w-auto object-contain mb-2" />`
+            : `<span class="w-2 h-2 rounded-full bg-brand mb-2"></span>`
+          }
+          <span class="font-bold text-xs sm:text-sm text-slateink">${b.nama_brand || ""}</span>
+        </div>
+      `;
+
+      document.getElementById("brand-utama-grid").innerHTML = utama.map(cardHtml).join("");
+      document.getElementById("brand-sub-grid").innerHTML = sub.map(cardHtml).join("");
+    }
+
+    async function loadData(force = false) {
+      const statusEl = document.getElementById("sync-status");
+
+      // Tampilkan cache lokal lebih dulu jika ada
+      if (!force) {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+          try {
+            const parsed = JSON.parse(cached);
+            renderAll(parsed.data);
+            statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-brand inline-block"></span> Memperbarui data terbaru...`;
+          } catch (_) {}
+        }
+      } else {
+        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-brand inline-block"></span> Mengambil data terbaru dari Google Sheets...`;
+      }
+
+      try {
+        const res = await fetch(`${API_URL}?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        renderAll(json);
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ data: json, savedAt: Date.now() }));
+        const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span> Tersinkronisasi dengan Google Sheets (${now})`;
+      } catch (err) {
+        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-600 inline-block"></span> Gagal memuat data live (${err.message}). Pastikan akses Web App "Anyone".`;
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
