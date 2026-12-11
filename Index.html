@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K4NS4M67"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT. VALOR INSPIRATION PESONA — Company Profile</title>
@@ -489,18 +495,55 @@
       const utama = brands.filter((b) => String(b.kategori).toLowerCase() === "utama");
       const sub = brands.filter((b) => String(b.kategori).toLowerCase() === "sub");
 
+      const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+
+      const getLogoUrl = (value) => {
+        const rawUrl = String(value ?? "").trim();
+        if (!rawUrl) return "";
+
+        try {
+          const url = new URL(rawUrl);
+          if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+
+          if (url.hostname === "drive.google.com") {
+            const fileId = url.pathname.match(/^\/file\/d\/([^/]+)/)?.[1] || url.searchParams.get("id");
+            if (fileId) {
+              return `https://drive.google.com/uc?export=view&id=${encodeURIComponent(fileId)}`;
+            }
+          }
+
+          return url.href;
+        } catch {
+          return "";
+        }
+      };
+
       const cardHtml = (b) => `
         <div class="rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-brand-soft/50 hover:border-brand p-4 flex flex-col items-center justify-center text-center min-h-[84px] transition">
-          ${b.logo_url
-            ? `<img src="${b.logo_url}" alt="${b.nama_brand}" class="max-h-10 w-auto object-contain mb-2" />`
+          ${getLogoUrl(b.logo_url)
+            ? `<img src="${escapeHtml(getLogoUrl(b.logo_url))}" alt="${escapeHtml(b.nama_brand)}" loading="lazy" class="max-h-10 w-auto object-contain mb-2" />`
             : `<span class="w-2 h-2 rounded-full bg-brand mb-2"></span>`
           }
-          <span class="font-bold text-xs sm:text-sm text-slateink">${b.nama_brand || ""}</span>
+          <span class="font-bold text-xs sm:text-sm text-slateink">${escapeHtml(b.nama_brand)}</span>
         </div>
       `;
 
       document.getElementById("brand-utama-grid").innerHTML = utama.map(cardHtml).join("");
       document.getElementById("brand-sub-grid").innerHTML = sub.map(cardHtml).join("");
+
+      document.querySelectorAll("#brand-utama-grid img, #brand-sub-grid img").forEach((img) => {
+        img.addEventListener("error", () => {
+          const marker = document.createElement("span");
+          marker.className = "w-2 h-2 rounded-full bg-brand mb-2";
+          img.replaceWith(marker);
+        }, { once: true });
+      });
     }
 
     async function loadData(force = false) {
